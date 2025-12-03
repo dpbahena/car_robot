@@ -55,6 +55,7 @@ RelativeSpeeds::RelativeSpeeds() : Node("relativespeeds_node"){
 
 void RelativeSpeeds::init_subscribers(){
     velocity_sub_ = this->create_subscription<geometry_msgs::msg::Twist>("vel_cmds", 10, std::bind(&RelativeSpeeds::velocity_callback, this, _1));
+    // velocity_sub_ = this->create_subscription<geometry_msgs::msg::Twist>("cmd_vel", 10, std::bind(&RelativeSpeeds::velocity_callback, this, _1));
 }
 
 void RelativeSpeeds::init_publishers(){

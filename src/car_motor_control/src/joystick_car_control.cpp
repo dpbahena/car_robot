@@ -58,10 +58,13 @@ int main(int argc, char ** argv){
 
 
 void JoyControl::joy_callback(const sensor_msgs::msg::Joy::ConstSharedPtr msg){
-    /* Use dead-guy buttons (xbox) */
-    if(msg->buttons.at(6) || msg->buttons.at(7)){
-        x_comp = turbo * -msg->axes.at(2);  // reverse with a sighn x-axis left is negative, right is positive
-        y_comp = turbo *  msg->axes.at(3);   // up and down 
+    /* Use dead-guy buttons (F710 LOGITECH) */
+    // if(msg->buttons.at(6) || msg->buttons.at(7)){ // XBOX controller settings
+    if(msg->buttons.at(4) || msg->buttons.at(5)){
+        // x_comp = turbo * -msg->axes.at(2);  // reverse with a sign x-axis left is negative, right is positive XBOX
+        // y_comp = turbo *  msg->axes.at(3);   // up and down   XBOX
+        x_comp = turbo * -msg->axes.at(3);  // reverse with a sign x-axis left is negative, right is positive
+        y_comp = turbo *  msg->axes.at(4);   // up and down 
         /* 0.5 makes rotation a little slower in comparison to x and y linear velocity*/ 
         w_comp = turbo * 0.5 * -msg->axes.at(0);  // reverse sign too for rotation. It will be used  for angular velocity for z
         /* turbo makes 3 degrees steps for pantilt movements */

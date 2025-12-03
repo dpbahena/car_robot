@@ -38,9 +38,10 @@ def generate_launch_description():
     config_directory = os.path.join(
         ament_index_python.packages.get_package_share_directory('joy'),
         'config')
-    params = os.path.join(config_directory, 'joy-params.yaml')
+    params = os.path.join(config_directory, 'f710-joy-params.yaml')
     joy_node = launch_ros.actions.Node(package='joy',
-                                       node_executable='joy_node',
+                                    #    node_executable='joy_node',
+                                       executable='joy_node',
                                        output='both',
                                        parameters=[params])
 

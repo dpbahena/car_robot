@@ -11,7 +11,8 @@ def generate_launch_description():
     output_arg = DeclareLaunchArgument(
         #"output", default_value=TextSubstitution(text="display://0")
         #"output", default_value=TextSubstitution(text="display://10.0")
-        "output", default_value=TextSubstitution(text="rtp://192.168.0.247:8080")
+        #"output", default_value=TextSubstitution(text="rtp://192.168.0.247:8080")
+        "output", default_value=TextSubstitution(text="rtp://10.0.0.121:8080")
 
     )
     output_codec_arg = DeclareLaunchArgument(

@@ -1,0 +1,48 @@
+joy_node:
+  ros__parameters:
+
+    # ------------------------------------------------------
+    # DEVICE SETTINGS
+    # ------------------------------------------------------
+    device_id: 0              # usually 0, unless multiple joysticks
+    deadzone: 0.05            # small deadzone for analog sticks
+    autorepeat_rate: 20.0     # Hz for key repeats (A/B/X/Y, etc.)
+    coalesce_interval: 0.001  # merge events into 1 msg for performance
+
+    # ------------------------------------------------------
+    # LOGITECH F710 BUTTON MAP
+    # (Same as Xbox layout when in X-INPUT MODE)
+    # ------------------------------------------------------
+    # If the front switch is set to "X", these are correct.
+    # If in "D" mode, ROS still reports Xbox-style mapping.
+    # ↓ These names are for your reference — ROS only uses indexes.
+    # A  → button[0]
+    # B  → button[1]
+    # X  → button[2]
+    # Y  → button[3]
+    # LB → button[4]
+    # RB → button[5]
+    # BACK → button[6]
+    # START → button[7]
+    # LOGITECH → button[8]
+    # L-STICK press → button[9]
+    # R-STICK press → button[10]
+
+    # ------------------------------------------------------
+    # AXES MAP
+    # ------------------------------------------------------
+    # Left Stick:  axes[0] = left/right     (-1 left, +1 right)
+    #              axes[1] = forward/back   (-1 forward, +1 back)
+    #
+    # Right Stick: axes[3] = left/right     (-1 left, +1 right)
+    #              axes[4] = up/down        (-1 up,   +1 down)
+    #
+    # Triggers (X-Mode): both share axes[2]
+    #   LT = (value + 1) / 2   → 0 to 1
+    #   RT = (value - 1) / -2  → 0 to 1
+    #
+    # D-Pad:
+    #   axes[6] = left/right   (-1 left, +1 right)
+    #   axes[7] = up/down      (-1 up,   +1 down)
+
+    # Nothing else required — joy_node publishes values exactly as shown.
